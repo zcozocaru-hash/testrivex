@@ -2,7 +2,7 @@
 
 ## 0.3.1 — licensed release candidate (unpublished)
 
-- Adopt Guardian Evidence Check branding and MIT licensing; retain all six existing CLI and module names.
+- Adopt Testrivex branding and MIT licensing; retain all six existing CLI and module names.
 
 - Correct assertion-analyzer UTF-8 encoding aliases and logical newline handling, preserving strict byte and encoding restrictions.
 - Prepare local wheel, source distribution, documentation and inactive CI qualification template.

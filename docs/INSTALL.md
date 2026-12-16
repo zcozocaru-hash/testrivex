@@ -2,7 +2,7 @@
 
 ## Source (no installation needed)
 
-Extract the reviewed source archive. Run any `guardian_*.py` script with Python 3.13.5. No runtime dependencies are required. Verify the supplied SHA-256 before extracting. The distribution is `guardian-evidence-check`; PyPI availability is not confirmed.
+Extract the reviewed source archive. Run any `guardian_*.py` script with Python 3.13.5. No runtime dependencies are required. Verify the supplied SHA-256 before extracting. The distribution is `testrivex`; PyPI availability is not confirmed.
 
 ## Local wheel
 
@@ -10,7 +10,7 @@ Create a virtual environment with Python 3.13.5. Install the exact reviewed whee
 
 ```sh
 python -m venv .venv
-.venv/bin/python -m pip install --no-index --no-deps /path/to/guardian_evidence_check-0.3.1-py3-none-any.whl
+.venv/bin/python -m pip install --no-index --no-deps /path/to/testrivex-0.3.1-py3-none-any.whl
 .venv/bin/guardian-benchmark
 ```
 

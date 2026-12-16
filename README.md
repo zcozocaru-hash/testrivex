@@ -1,8 +1,8 @@
-# Guardian Evidence Check
+# Testrivex
 
 **Check that the tests you expected are the tests your reports actually contain.**
 
-Guardian Evidence Check is a local Python toolkit for auditing JUnit XML evidence against separately maintained contracts. A green test runner can still have omitted a required test, shard or environment. Guardian Evidence Check detects these contract violations and reports them with deterministic findings and meaningful exit codes.
+Testrivex is a local Python toolkit for auditing JUnit XML evidence against separately maintained contracts. A green test runner can still have omitted a required test, shard or environment. Testrivex detects these contract violations and reports them with deterministic findings and meaningful exit codes.
 
 | Tool | Purpose |
 | --- | --- |
@@ -28,7 +28,7 @@ python guardian_benchmark.py
 
 The first, third and fourth commands succeed. The second intentionally exits 1 because required evidence is absent.
 
-Use an explicitly reviewed local wheel (see [installation](docs/INSTALL.md)). The distribution is `guardian-evidence-check`; the six CLI names and Python module names are retained for compatibility. Install in a dedicated virtual environment to avoid conflicts with similarly named packages. No PyPI publication is claimed.
+Use an explicitly reviewed local wheel (see [installation](docs/INSTALL.md)). The distribution is `testrivex`; the six CLI names and Python module names are retained for compatibility. Install in a dedicated virtual environment to avoid conflicts with similarly named packages. No PyPI publication is claimed.
 
 ## Define what must run
 
@@ -44,7 +44,7 @@ Maintain this contract independently of the report. For example, the following r
 </testsuite>
 ```
 
-Guardian Evidence Check rejects the missing identity and incorrect declared count. A passing report must contain exactly the required identities with no failures, errors or skips.
+Testrivex rejects the missing identity and incorrect declared count. A passing report must contain exactly the required identities with no failures, errors or skips.
 
 ## CI integration
 
@@ -79,11 +79,11 @@ python tests/qualify_consolidated.py
 python guardian_benchmark.py
 ```
 
-The optional real-pytest probes use pytest if already installed and otherwise explicitly report a synthetic substitute or skip. The corpus is transparent conformance evidence, not a speed comparison or a hidden evaluation. Hosted CI and cross-platform execution are not yet verified.
+The optional real-pytest probes use pytest if already installed and otherwise explicitly report a synthetic substitute or skip. The corpus is transparent conformance evidence, not a speed comparison or a hidden evaluation. Hosted Linux CI passed for the identical verification modules and tests before the Testrivex rename. Optional real-pytest probes were skipped on that runner; those probes passed locally. Cross-platform execution remains unverified.
 
 ## What a PASS does not mean
 
-Reports and labels can be fabricated. Guardian Evidence Check does not authenticate execution, prove freshness, measure coverage, establish test correctness, or guarantee security. Its logical limits are not process isolation. The assertion analyzer does not run analyzed source and does not prove semantic equivalence. Use trusted local paths, separately protected contracts and resource-limited runners. No telemetry or network access in the toolkit itself.
+Reports and labels can be fabricated. Testrivex does not authenticate execution, prove freshness, measure coverage, establish test correctness, or guarantee security. Its logical limits are not process isolation. The assertion analyzer does not run analyzed source and does not prove semantic equivalence. Use trusted local paths, separately protected contracts and resource-limited runners. No telemetry or network access in the toolkit itself.
 
 ## License
 

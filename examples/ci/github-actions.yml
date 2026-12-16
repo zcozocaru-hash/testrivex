@@ -1,5 +1,5 @@
 # INACTIVE TEMPLATE. Enable only after reviewing repository, cost and action policy.
-name: Guardian Evidence Check qualification
+name: Testrivex qualification
 on:
   pull_request:
   workflow_dispatch:

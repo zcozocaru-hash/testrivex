@@ -1,4 +1,4 @@
-# Guardian Evidence Check — user guide
+# Testrivex — user guide
 
 ## What this does
 The toolkit checks explicit, independently maintained JUnit test inventories; combines matrix lanes, shards and required attempts; compares reviewed contracts; provides a local CI gate; includes 60 original labeled conformance cases; and offers a bounded Python test-source risk comparison. It does not authenticate execution, detect every missing requirement, infer the intended test inventory, guarantee test quality, or replace a test runner. It does not need an AI API, network connection, server or third-party runtime dependency. Python 3.13.5 on Linux is the qualified environment; the supported subset and all limits from earlier modules are unchanged.
