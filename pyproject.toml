@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "guardian-evidence-check"
+version = "0.3.1"
+description = "Deterministic JUnit evidence and test contract verification"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = []
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3.13", "Topic :: Software Development :: Testing"]
+
+[project.scripts]
+guardian-check = "guardian_check:main"
+guardian-matrix = "guardian_matrix:main"
+guardian-regression = "guardian_regression:main"
+guardian-ci = "guardian_ci:main"
+guardian-assertions = "guardian_assertions:main"
+guardian-benchmark = "guardian_benchmark:main"
+
+[tool.setuptools]
+py-modules = ["guardian_check", "guardian_matrix", "guardian_regression", "guardian_ci", "guardian_assertions", "guardian_benchmark"]
+packages = ["_guardian_check_corpus"]
+package-dir = {"_guardian_check_corpus" = "benchmark"}
+include-package-data = false
+
+[tool.setuptools.package-data]
+_guardian_check_corpus = ["cases.json"]

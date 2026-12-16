@@ -1,0 +1,1640 @@
+[
+  {
+    "id": "single-clean",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "PASS"
+  },
+  {
+    "id": "single-bom",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "﻿<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "PASS"
+  },
+  {
+    "id": "single-declaration",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "PASS"
+  },
+  {
+    "id": "single-nested",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuites tests=\"1\"><testsuite><testcase classname=\"s\" name=\"a\"/></testsuite></testsuites>",
+    "expected": "PASS"
+  },
+  {
+    "id": "single-two",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ],
+      [
+        "s",
+        "b"
+      ]
+    ],
+    "evidence": "<testsuite tests=\"2\"><testcase classname=\"s\" name=\"a\"/><testcase classname=\"s\" name=\"b\"/></testsuite>",
+    "expected": "PASS"
+  },
+  {
+    "id": "single-comment",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><!-- literal --><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "PASS"
+  },
+  {
+    "id": "single-metadata",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"a\"/><system-out>日志</system-out></testsuite>",
+    "expected": "PASS"
+  },
+  {
+    "id": "single-cdata",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"a\"/><system-out><![CDATA[<?x?>]]></system-out></testsuite>",
+    "expected": "PASS"
+  },
+  {
+    "id": "single-counter-zero",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite failures=\"0\" skipped=\"0\" errors=\"0\"><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "PASS"
+  },
+  {
+    "id": "single-unicode",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "שלום😀"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"שלום😀\"></testcase></testsuite>",
+    "expected": "PASS"
+  },
+  {
+    "id": "single-empty",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite></testsuite>",
+    "expected": "FAIL",
+    "kind": "missing"
+  },
+  {
+    "id": "single-missing",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ],
+      [
+        "s",
+        "b"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "FAIL",
+    "kind": "missing"
+  },
+  {
+    "id": "single-extra",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"a\"/><testcase classname=\"s\" name=\"b\"/></testsuite>",
+    "expected": "FAIL",
+    "kind": "unexpected"
+  },
+  {
+    "id": "single-duplicate",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"a\"/><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "FAIL",
+    "kind": "duplicate"
+  },
+  {
+    "id": "single-wrong-name",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"b\"/></testsuite>",
+    "expected": "FAIL",
+    "kind": "missing"
+  },
+  {
+    "id": "single-failure",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"a\"><failure/></testcase></testsuite>",
+    "expected": "FAIL",
+    "kind": "nonpassing"
+  },
+  {
+    "id": "single-error",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"a\"><error/></testcase></testsuite>",
+    "expected": "FAIL",
+    "kind": "nonpassing"
+  },
+  {
+    "id": "single-skipped",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"a\"><skipped/></testcase></testsuite>",
+    "expected": "FAIL",
+    "kind": "nonpassing"
+  },
+  {
+    "id": "single-counter-tests",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite tests=\"9\"><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "FAIL",
+    "kind": "counter_mismatch"
+  },
+  {
+    "id": "single-counter-failures",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite failures=\"9\"><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "FAIL",
+    "kind": "counter_mismatch"
+  },
+  {
+    "id": "single-counter-errors",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite errors=\"9\"><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "FAIL",
+    "kind": "counter_mismatch"
+  },
+  {
+    "id": "single-counter-skipped",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite skipped=\"9\"><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "FAIL",
+    "kind": "counter_mismatch"
+  },
+  {
+    "id": "single-counter-malformed",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite tests=\"-1\"><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "INVALID",
+    "kind": "invalid_counter"
+  },
+  {
+    "id": "single-contradictory",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"a\"><failure/><skipped/></testcase></testsuite>",
+    "expected": "INVALID",
+    "kind": "contradictory_status"
+  },
+  {
+    "id": "single-malformed",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite>",
+    "expected": "INVALID",
+    "kind": "malformed_xml"
+  },
+  {
+    "id": "single-double-bom",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "﻿﻿<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "INVALID",
+    "kind": "malformed_xml"
+  },
+  {
+    "id": "single-nul",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>\u0000",
+    "expected": "INVALID",
+    "kind": "invalid_encoding"
+  },
+  {
+    "id": "single-utf16",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<\u0000t\u0000e\u0000s\u0000t\u0000s\u0000u\u0000i\u0000t\u0000e\u0000>\u0000<\u0000t\u0000e\u0000s\u0000t\u0000c\u0000a\u0000s\u0000e\u0000 \u0000c\u0000l\u0000a\u0000s\u0000s\u0000n\u0000a\u0000m\u0000e\u0000=\u0000\"\u0000s\u0000\"\u0000 \u0000n\u0000a\u0000m\u0000e\u0000=\u0000\"\u0000a\u0000\"\u0000/\u0000>\u0000<\u0000/\u0000t\u0000e\u0000s\u0000t\u0000s\u0000u\u0000i\u0000t\u0000e\u0000>\u0000",
+    "expected": "INVALID",
+    "kind": "invalid_encoding"
+  },
+  {
+    "id": "single-dtd",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<!DOCTYPE testsuite><testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "INVALID",
+    "kind": "xml_dtd"
+  },
+  {
+    "id": "single-entity",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"a\"/><system-out>&unknown;</system-out></testsuite>",
+    "expected": "INVALID",
+    "kind": "malformed_xml"
+  },
+  {
+    "id": "single-missing-identity",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><testcase name=\"a\"/></testsuite>",
+    "expected": "INVALID",
+    "kind": "invalid_identity"
+  },
+  {
+    "id": "single-duplicate-inventory",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ],
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "INVALID",
+    "kind": "duplicate_inventory"
+  },
+  {
+    "id": "single-empty-inventory",
+    "mode": "single",
+    "contract": [],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "INVALID",
+    "kind": "invalid_contract"
+  },
+  {
+    "id": "single-unknown-root",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<other/>",
+    "expected": "UNSUPPORTED",
+    "kind": "unknown_root"
+  },
+  {
+    "id": "single-status-attribute",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"a\" status=\"passed\"/></testsuite>",
+    "expected": "UNSUPPORTED"
+  },
+  {
+    "id": "single-pi",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<?x?><testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "UNSUPPORTED",
+    "kind": "xml_processing_instruction"
+  },
+  {
+    "id": "single-structural-nbsp",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"a\"/> </testsuite>",
+    "expected": "UNSUPPORTED",
+    "kind": "unexpected_text"
+  },
+  {
+    "id": "single-namespace",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite xmlns=\"urn:a\"><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "UNSUPPORTED"
+  },
+  {
+    "id": "single-namespace-limit",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite xmlns:p0=\"urn:0\" xmlns:p1=\"urn:1\" xmlns:p2=\"urn:2\" xmlns:p3=\"urn:3\" xmlns:p4=\"urn:4\" xmlns:p5=\"urn:5\" xmlns:p6=\"urn:6\" xmlns:p7=\"urn:7\" xmlns:p8=\"urn:8\" xmlns:p9=\"urn:9\" xmlns:p10=\"urn:10\" xmlns:p11=\"urn:11\" xmlns:p12=\"urn:12\" xmlns:p13=\"urn:13\" xmlns:p14=\"urn:14\" xmlns:p15=\"urn:15\" xmlns:p16=\"urn:16\" xmlns:p17=\"urn:17\" xmlns:p18=\"urn:18\" xmlns:p19=\"urn:19\" xmlns:p20=\"urn:20\" xmlns:p21=\"urn:21\" xmlns:p22=\"urn:22\" xmlns:p23=\"urn:23\" xmlns:p24=\"urn:24\" xmlns:p25=\"urn:25\" xmlns:p26=\"urn:26\" xmlns:p27=\"urn:27\" xmlns:p28=\"urn:28\" xmlns:p29=\"urn:29\" xmlns:p30=\"urn:30\" xmlns:p31=\"urn:31\" xmlns:p32=\"urn:32\"><testcase classname=\"s\" name=\"a\"/></testsuite>",
+    "expected": "LIMIT",
+    "kind": "xml_limit"
+  },
+  {
+    "id": "single-depth",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "a"
+      ]
+    ],
+    "evidence": "<testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testsuite><testcase classname=\"s\" name=\"a\"/></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite></testsuite>",
+    "expected": "LIMIT",
+    "kind": "xml_limit"
+  },
+  {
+    "id": "single-long-identity",
+    "mode": "single",
+    "contract": [
+      [
+        "s",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    ],
+    "evidence": "<testsuite><testcase classname=\"s\" name=\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"></testcase></testsuite>",
+    "expected": "LIMIT",
+    "kind": "identity_limit"
+  },
+  {
+    "id": "matrix-clean",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "windows",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 1,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        },
+        {
+          "lane": [
+            "unit",
+            "windows",
+            "1"
+          ],
+          "attempt": 1,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        }
+      ]
+    },
+    "expected": "PASS"
+  },
+  {
+    "id": "matrix-shards",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "2"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 1,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "2"
+          ],
+          "attempt": 1,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        }
+      ]
+    },
+    "expected": "PASS"
+  },
+  {
+    "id": "matrix-missing-lane",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "windows",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 1,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        }
+      ]
+    },
+    "expected": "FAIL",
+    "kind": "missing_report"
+  },
+  {
+    "id": "matrix-extra-lane",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 1,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        },
+        {
+          "lane": [
+            "unit",
+            "windows",
+            "1"
+          ],
+          "attempt": 1,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        }
+      ]
+    },
+    "expected": "FAIL",
+    "kind": "unexpected_report"
+  },
+  {
+    "id": "matrix-missing-all",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": []
+    },
+    "expected": "FAIL",
+    "kind": "missing_report"
+  },
+  {
+    "id": "matrix-duplicate-slot",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 1,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 1,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        }
+      ]
+    },
+    "expected": "INVALID",
+    "kind": "duplicate_report_slot"
+  },
+  {
+    "id": "matrix-duplicate-lane",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 1,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        }
+      ]
+    },
+    "expected": "INVALID",
+    "kind": "duplicate_lane"
+  },
+  {
+    "id": "matrix-retry-clean",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 2,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 1,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 2,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        }
+      ]
+    },
+    "expected": "PASS"
+  },
+  {
+    "id": "matrix-retry-missing",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 2,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 2,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        }
+      ]
+    },
+    "expected": "FAIL",
+    "kind": "missing_report"
+  },
+  {
+    "id": "matrix-retry-laundering",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 2,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 1,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"><failure/></testcase></testsuite>"
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 2,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        }
+      ]
+    },
+    "expected": "FAIL",
+    "kind": "nonpassing"
+  },
+  {
+    "id": "matrix-extra-retry",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 1,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 2,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        }
+      ]
+    },
+    "expected": "FAIL",
+    "kind": "unexpected_report"
+  },
+  {
+    "id": "matrix-invalid-xml",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "windows",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 1,
+          "report": "<testsuite>"
+        }
+      ]
+    },
+    "expected": "INVALID",
+    "kind": "malformed_xml"
+  },
+  {
+    "id": "matrix-unsupported",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 1,
+          "report": "<unknown/>"
+        }
+      ]
+    },
+    "expected": "UNSUPPORTED",
+    "kind": "unknown_root"
+  },
+  {
+    "id": "matrix-bad-counter",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 1,
+          "report": "<testsuite tests=\"2\"><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        }
+      ]
+    },
+    "expected": "FAIL",
+    "kind": "counter_mismatch"
+  },
+  {
+    "id": "matrix-identity-mismatch",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 1,
+          "report": "<testsuite><testcase classname=\"s\" name=\"b\"/></testsuite>"
+        }
+      ]
+    },
+    "expected": "FAIL",
+    "kind": "missing"
+  },
+  {
+    "id": "matrix-bad-attempt",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempt": 0,
+          "report": "<testsuite><testcase classname=\"s\" name=\"a\"/></testsuite>"
+        }
+      ]
+    },
+    "expected": "INVALID",
+    "kind": "invalid_attempt"
+  },
+  {
+    "id": "matrix-invalid-lane",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "bad/env",
+            "1"
+          ],
+          "attempts": 1,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": []
+    },
+    "expected": "INVALID",
+    "kind": "invalid_lane"
+  },
+  {
+    "id": "matrix-empty",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": []
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": []
+    },
+    "expected": "INVALID",
+    "kind": "empty_matrix"
+  },
+  {
+    "id": "matrix-too-many-slots",
+    "mode": "matrix",
+    "contract": {
+      "schema_version": 1,
+      "lanes": [
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "0"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "1"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "2"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "3"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "4"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "5"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "6"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "7"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "8"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "9"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "10"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "11"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "12"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "13"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "14"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "15"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "16"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "17"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "18"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "19"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "20"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        },
+        {
+          "lane": [
+            "unit",
+            "linux",
+            "21"
+          ],
+          "attempts": 3,
+          "tests": [
+            [
+              "s",
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "schema_version": 1,
+      "reports": []
+    },
+    "expected": "LIMIT",
+    "kind": "matrix_contract_limit"
+  }
+]

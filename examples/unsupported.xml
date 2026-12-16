@@ -1,0 +1,1 @@
+<testsuite tests="2"><testcase classname="suite" name="a"/><testcase classname="suite" name="b" status="notrun"/></testsuite>
