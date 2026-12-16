@@ -1,5 +1,7 @@
 include README.md CHANGELOG.md SECURITY.md CONTRIBUTING.md LICENSE
 recursive-include docs *.md
-recursive-include examples *.json *.xml *.py *.md *.yml
+recursive-include examples *.json *.xml *.py *.md *.yml *.cjs *.sh
 recursive-include tests *.py
 recursive-include benchmark *.json *.md
+
+include action.yml testrivex_ci_gate.py

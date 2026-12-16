@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Private security reporting guidance
+    url: https://github.com/zcozocaru-hash/testrivex/security/policy
+    about: Follow the security policy; do not post vulnerability details publicly.

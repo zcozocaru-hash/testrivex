@@ -1,0 +1,41 @@
+name: Testrivex reviewed test evidence
+description: Require successful runner outcome and conformity to a reviewed test contract
+inputs:
+  baseline:
+    description: Maintainer-controlled baseline contract path
+    required: true
+  candidate:
+    description: Candidate test contract path
+    required: true
+  evidence:
+    description: JUnit XML or matrix manifest path
+    required: true
+  as-of:
+    description: Trusted UTC date YYYY-MM-DD
+    required: true
+  mode:
+    description: single or matrix
+    default: single
+    required: false
+  approvals:
+    description: Optional independently reviewed approval file path
+    default: ''
+    required: false
+  runner-outcome:
+    description: Actual test step outcome, not its conclusion after continue-on-error
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Verify runner outcome and test evidence
+      shell: bash
+      env:
+        TRX_ACTION_PATH: ${{ github.action_path }}
+        TRX_BASELINE: ${{ inputs.baseline }}
+        TRX_CANDIDATE: ${{ inputs.candidate }}
+        TRX_EVIDENCE: ${{ inputs.evidence }}
+        TRX_AS_OF: ${{ inputs.as-of }}
+        TRX_MODE: ${{ inputs.mode }}
+        TRX_APPROVALS: ${{ inputs.approvals }}
+        TRX_RUNNER_OUTCOME: ${{ inputs.runner-outcome }}
+      run: bash "$TRX_ACTION_PATH/examples/ci/gate.sh"

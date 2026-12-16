@@ -1,0 +1,49 @@
+# INACTIVE template. Replace both full-commit placeholders and review the trust boundary.
+name: Reviewed test evidence
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-and-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: candidate
+      - name: Checkout independently approved baseline
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: REPLACE_WITH_REVIEWED_BASELINE_FULL_SHA
+          path: reviewed-baseline
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
+      # Install your reviewed project test dependencies using your existing procedure before testing.
+      - name: Set evidence location and evaluation date
+        id: prepare
+        shell: bash
+        run: |
+          report_dir=$(mktemp -d "$RUNNER_TEMP/testrivex.XXXXXXXX")
+          printf 'report=%s/junit.xml\n' "$report_dir" >> "$GITHUB_OUTPUT"
+          printf 'date=%s\n' "$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - name: Run project tests
+        id: tests
+        working-directory: candidate
+        env:
+          TRX_REPORT: ${{ steps.prepare.outputs.report }}
+        run: python -m pytest --junitxml="$TRX_REPORT"
+      - name: Require runner success and reviewed evidence
+        if: ${{ always() && !cancelled() }}
+        uses: zcozocaru-hash/testrivex@REPLACE_WITH_QUALIFIED_ACTION_FULL_SHA
+        with:
+          baseline: reviewed-baseline/.testrivex/contract.json
+          candidate: candidate/.testrivex/contract.json
+          evidence: ${{ steps.prepare.outputs.report }}
+          as-of: ${{ steps.prepare.outputs.date }}
+          runner-outcome: ${{ steps.tests.outcome }}
+          mode: single

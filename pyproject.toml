@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "testrivex"
-version = "0.3.1"
+version = "0.4.0"
 description = "Deterministic JUnit evidence and test contract verification"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
@@ -14,6 +14,7 @@ license-files = ["LICENSE"]
 classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3.13", "Topic :: Software Development :: Testing"]
 
 [project.scripts]
+testrivex = "testrivex_cli:main"
 guardian-check = "guardian_check:main"
 guardian-matrix = "guardian_matrix:main"
 guardian-regression = "guardian_regression:main"
@@ -22,7 +23,7 @@ guardian-assertions = "guardian_assertions:main"
 guardian-benchmark = "guardian_benchmark:main"
 
 [tool.setuptools]
-py-modules = ["guardian_check", "guardian_matrix", "guardian_regression", "guardian_ci", "guardian_assertions", "guardian_benchmark"]
+py-modules = ["testrivex_cli", "testrivex_node", "testrivex_report", "guardian_check", "guardian_matrix", "guardian_regression", "guardian_ci", "guardian_assertions", "guardian_benchmark"]
 packages = ["_guardian_check_corpus"]
 package-dir = {"_guardian_check_corpus" = "benchmark"}
 include-package-data = false

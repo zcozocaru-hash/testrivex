@@ -1,0 +1,23 @@
+# INACTIVE template. Provision trusted verifier and baseline paths outside candidate checkout.
+# Pin your reviewed Python runner image by digest and install project test dependencies separately.
+reviewed-test-evidence:
+  image: python:3.13.5
+  timeout: 15m
+  allow_failure: false
+  script:
+    - |
+      set -eu
+      : "${TRX_ACTION_PATH:?Provision trusted verifier checkout}"
+      : "${TRX_BASELINE:?Provision trusted reviewed baseline}"
+      report_dir=$(mktemp -d)
+      export TRX_EVIDENCE="$report_dir/junit.xml"
+      export TRX_CANDIDATE="$CI_PROJECT_DIR/.testrivex/contract.json"
+      export TRX_AS_OF="$(date -u +%F)"
+      export TRX_MODE=single
+      export TRX_APPROVALS="${TRX_APPROVALS:-}"
+      if python -m pytest --junitxml="$TRX_EVIDENCE"; then
+        export TRX_RUNNER_OUTCOME=success
+      else
+        export TRX_RUNNER_OUTCOME=failure
+      fi
+      bash "$TRX_ACTION_PATH/examples/ci/gate.sh"

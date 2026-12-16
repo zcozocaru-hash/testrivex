@@ -1,0 +1,36 @@
+# INACTIVE, UNEXECUTED TEMPLATE. Full suite for the narrow candidate qualification target.
+name: Candidate Linux qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04]
+        python: ['3.13.5']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Record interpreter
+        run: python --version
+      - name: Source unit suite
+        run: python -m unittest discover -s tests -v
+      - name: Single-report qualification
+        run: python tests/qualify_oss3a.py
+      - name: Matrix qualification
+        run: python tests/qualify_oss3b.py
+      - name: Consolidated qualification
+        run: python tests/qualify_consolidated.py
+      - name: Benchmark
+        run: python guardian_benchmark.py
+# Optional real pytest/Node probes are not installed or executed by this template.
+# Any skip, unavailable tool, failed lane or synthetic substitute must be reported as such.
