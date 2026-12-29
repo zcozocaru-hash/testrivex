@@ -1,0 +1,137 @@
+# Local review candidate: do not publish or dispatch until action pins and policy are qualified.
+name: Testrivex qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qualification-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  linux-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+      PYTHONNOUSERSITE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Select Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
+      - name: Verify exact checkout and runtime
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain=v1)"
+          python - <<'PY'
+          import platform, sys, hashlib, subprocess
+          from pathlib import Path
+          print(platform.platform(), platform.machine(), sys.version)
+          assert platform.system() == 'Linux' and platform.machine() == 'x86_64'
+          assert sys.implementation.name == 'cpython' and sys.version_info[:3] == (3, 13, 5)
+          if sys.flags.optimize != 0 or not __debug__:
+              raise SystemExit('Qualification requires normal Python mode')
+          files = set(subprocess.check_output(['git', 'ls-files', '-z']).decode().rstrip('\0').split('\0'))
+          rows = [line.split('  ', 1) for line in Path('SHA256SUMS').read_text().splitlines()]
+          paths = [path for digest, path in rows]
+          assert len(paths) == len(set(paths)) and set(paths) == files - {'SHA256SUMS'}
+          for digest, path in rows:
+              assert not Path(path).is_symlink() and hashlib.sha256(Path(path).read_bytes()).hexdigest() == digest, path
+          print('Exact tracked manifest coverage:', len(rows))
+          PY
+      - name: Unit suite
+        run: python -m unittest discover -s tests -v
+      - name: Single-report qualification
+        run: python tests/qualify_oss3a.py
+      - name: Matrix qualification
+        run: python tests/qualify_oss3b.py
+      - name: Consolidated qualification
+        run: python tests/qualify_consolidated.py
+      - name: Transparent conformance corpus
+        run: python guardian_benchmark.py
+      - name: Exact gate exit and verdict controls (synthetic fixtures)
+        run: |
+          set -euo pipefail
+          export TRX_ACTION_PATH="$PWD" TRX_AS_OF=2026-12-16 TRX_APPROVALS=''
+          tmp=$(mktemp -d)
+          trap 'rm -rf -- "$tmp"' EXIT
+          printf '<testsuite>' > "$tmp/malformed.xml"
+          python -c 'import sys; from pathlib import Path; Path(sys.argv[1]).write_bytes(b"x" * (8 * 1024 * 1024 + 1))' "$tmp/oversized.xml"
+          control() {
+            local expected="$1" verdict="$2" mode="$3" contract="$4" report="$5" outcome="$6" actual=0
+            TRX_MODE="$mode" TRX_BASELINE="$contract" TRX_CANDIDATE="$contract" TRX_EVIDENCE="$report" TRX_RUNNER_OUTCOME="$outcome" bash examples/ci/gate.sh > "$tmp/gate.log" || actual=$?
+            cat "$tmp/gate.log"
+            test "$actual" -eq "$expected"
+            grep -Fxq "Overall gate: $verdict" "$tmp/gate.log"
+          }
+          control 0 PASS single examples/contract.json examples/passing.xml success
+          control 1 FAIL single examples/contract.json examples/missing.xml success
+          for outcome in failure cancelled skipped; do
+            control 1 FAIL single examples/contract.json examples/passing.xml "$outcome"
+          done
+          control 0 PASS matrix examples/matrix/contract.json examples/matrix/manifest.json success
+          control 1 FAIL matrix examples/matrix/contract.json examples/matrix/missing.json success
+          control 3 UNSUPPORTED single examples/contract.json examples/unsupported.xml success
+          control 2 INVALID single examples/contract.json "$tmp/malformed.xml" success
+          control 4 LIMIT single examples/contract.json "$tmp/oversized.xml" success
+          python - <<'PY'
+          import guardian_ci
+          for mode, contract, evidence, kinds in [
+              ('single', 'examples/contract.json', 'examples/missing.xml', {'missing', 'counter_mismatch'}),
+              ('matrix', 'examples/matrix/contract.json', 'examples/matrix/missing.json', {'missing_report'}),
+          ]:
+              result = guardian_ci.run(contract, contract, evidence, '2026-12-16', mode)
+              assert result['result'] == 'FAIL'
+              assert kinds <= {p['kind'] for p in result['checks']['execution']['problems']}
+          print('Exact missing identity and matrix findings matched')
+          PY
+      - name: Composite action positive control
+        id: action_pass
+        uses: ./
+        with:
+          baseline: examples/contract.json
+          candidate: examples/contract.json
+          evidence: examples/passing.xml
+          as-of: '2026-12-16'
+          runner-outcome: success
+      - name: Composite action missing-test control
+        id: action_missing
+        continue-on-error: true
+        uses: ./
+        with:
+          baseline: examples/contract.json
+          candidate: examples/contract.json
+          evidence: examples/missing.xml
+          as-of: '2026-12-16'
+          runner-outcome: success
+      - name: Composite action unsuccessful-runner control
+        id: action_runner_failed
+        continue-on-error: true
+        uses: ./
+        with:
+          baseline: examples/contract.json
+          candidate: examples/contract.json
+          evidence: examples/passing.xml
+          as-of: '2026-12-16'
+          runner-outcome: failure
+      - name: Require exact action outcomes
+        if: ${{ always() }}
+        env:
+          POSITIVE: ${{ steps.action_pass.outcome }}
+          MISSING: ${{ steps.action_missing.outcome }}
+          RUNNER_FAILED: ${{ steps.action_runner_failed.outcome }}
+        run: |
+          set -euo pipefail
+          test "$POSITIVE" = success
+          test "$MISSING" = failure
+          test "$RUNNER_FAILED" = failure
+          echo 'All three composite action outcomes matched; synthetic inputs only.'
