@@ -57,3 +57,23 @@ Expected exits: 0, 0, 0, 1. Keep the contract unchanged. These instructions use 
 ## Boundaries and remaining qualification
 
 No full external project CI workflow, independent user setup-time trial, macOS/Windows, Python 3.12/3.14, Jest/Vitest/Playwright, GitHub/GitLab hosted integration, or independent acceptance was established by this evaluation. No third-party project endorses Testrivex on the basis of this test. Broader compatibility, practical user feedback and release acceptance remain open.
+
+## Fresh representative reproduction — December 29, 2026
+
+The representative NetworkX experiment above was repeated locally against unreleased candidate `0b41bbc235a54f5694d8c75722a2abbc49b6ca9e` (based on public v0.4.0), using Linux x86-64, CPython 3.13.5, NetworkX 3.6.1 and pytest 9.0.2. The selected installed test module matched the SHA-256 given above and its installed RECORD entry. The three test functions were inspected and collection agreed with the expected identities. The contract was saved before either report was generated and its digest was checked before, between and after the runs.
+
+| Selected run | pytest exit | Required identities | Observed identities | Testrivex verdict / exit |
+| --- | ---: | ---: | ---: | --- |
+| All three tests | 0 | 3 | 3 | PASS / 0 |
+| Deliberately deselect `test_is_isolate` | 0 | 3 | 2 | FAIL / 1 |
+
+The second genuine report contained two passing cases and no failed, erroneous or skipped cases. Testrivex returned one finding, `missing`, identifying `test_networkx_isolate/test_is_isolate`. This was an intentionally controlled omission, not a discovered defect in NetworkX or pytest. The original test runner was correct to report success for the selected tests.
+
+To generate local human-readable reports after running the commands above, use new output paths:
+
+```sh
+python /path/to/testrivex/testrivex_cli.py report --evidence full.xml --contract contract.json --html full-report.html
+python /path/to/testrivex/testrivex_cli.py report --evidence partial.xml --contract contract.json --html partial-report.html
+```
+
+The report commands returned 0 and 1 respectively, with counts and verdicts matching the JSON results. The nine existing professional-reporting unit tests also passed. HTML content was checked statically; no browser, visual or accessibility qualification is claimed. A separately labeled synthetic matching-report control was accepted with exit 0 and no test run for that report, preserving the documented evidence-authentication limitation. No upstream source is redistributed. Raw logs, which may include environment identifiers, are retained privately. These observations demonstrate a selected local use case only, not independent endorsement, adoption, a complete upstream test run, a hosted CI result, or a general detection rate.
