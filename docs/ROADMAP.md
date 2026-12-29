@@ -13,3 +13,9 @@ Testrivex verifies supplied test evidence against independently maintained contr
 | TRX-7 | Consolidated v0.4.0 release qualification |
 
 Prioritize compatibility, deterministic verdicts, explicit limits, and no mandatory runtime dependencies. New capabilities require tests and review. Report unsupported formats and untested environments honestly. The six legacy CLI names are retained in 0.4.0. Additional qualification and adoption work remains planned.
+
+## Current priorities (unreleased work)
+
+The existing 0.4.0 alpha already includes the unified CLI, explicit draft contracts, source-only CI gate, offline reporting, bounded Node adapter and external-project experiments. The subsequent local candidate adds a bounded qualification workflow and repeats the existing representative NetworkX experiment; it has no new verification engine.
+
+Open work: approve a safe hosted bootstrap and verify an actual hosted candidate run; requalify final source and distributions; improve newcomer instructions and gather independent usability feedback; expand reporter and platform qualification only with concrete tests. Authentic execution provenance is not provided by the current tool. Any future provenance capability requires a separate design and explicit trust model, not an assumption that a green contract check authenticates a report. Community adoption and independent acceptance remain unmeasured. No dates or support commitments are promised.

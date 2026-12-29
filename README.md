@@ -1,23 +1,32 @@
 # Testrivex
 
-**Check that the tests you expected are the tests your reports actually contain.**
+**A green test run is not necessarily a complete test run.**
 
-Testrivex is a local Python toolkit for auditing JUnit XML evidence against separately maintained contracts. A green test runner can still have omitted a required test, shard or environment. Testrivex detects these contract violations and reports them with deterministic findings and meaningful exit codes.
+Testrivex is a local, MIT-licensed Python toolkit that checks JUnit test evidence against a separately reviewed contract. It detects missing required test identities, nonpassing results, inconsistent report counters, missing matrix slots and unapproved contract removals. It complements a test runner rather than replacing it.
 
-| Tool | Purpose |
-| --- | --- |
-| `guardian-check` | Check one JUnit report against required identities and declared counters |
-| `guardian-matrix` | Require every job, environment, shard and declared attempt |
-| `guardian-regression` | Detect unapproved removal or rename of required tests |
-| `guardian-ci` | Combine execution conformance with contract regression |
-| `guardian-assertions` | Advisory Python AST-based assertion risk comparison |
-| `guardian-benchmark` | Run 60 transparent, labeled conformance cases |
+| Real-runner example: NetworkX 3.6.1 / pytest 9.0.2 | Runner exit | Required tests observed | Testrivex |
+| --- | ---: | ---: | --- |
+| All three selected tests | 0 | 3/3 | PASS (0) |
+| One required test deliberately deselected | 0 | 2/3 | FAIL (1) |
+
+Both runner results were correct for their selected tests. The verifier used the same experimental contract throughout. [Reproduce the controlled experiment](docs/EXTERNAL_QUALIFICATION.md#reproduce-a-representative-external-project-experiment). This is not an upstream bug, endorsement or general accuracy measurement.
 
 ## Quick start
 
-Testrivex is MIT-licensed. This source is **Testrivex 0.4.0**, an alpha-quality evidence-verification toolkit. The public [v0.3.1 source snapshot](https://github.com/zcozocaru-hash/testrivex/tree/v0.3.1) remains the previous release and does not contain the new commands. Use the supplied versioned source archive for the examples on this page. Qualified on Linux x86-64 with Python 3.13.5; other OS and Python versions are not yet qualified. No third-party runtime dependencies, network service or AI account required.
+**Alpha, Linux x86-64, CPython 3.13.5.** No mandatory runtime dependencies, server, AI account or network connection is needed for local verification. Package metadata permits Python 3.13.x; other patch releases and platforms remain unqualified.
 
-**Five-minute example** (once Python is available): obtain the exact reviewed versioned source ZIP, extract it and open a terminal in the extracted directory. Run `python --version` to confirm Python 3.13.5, then:
+The public [v0.4.0 source](https://github.com/zcozocaru-hash/testrivex/tree/v0.4.0) is the released baseline. This development documentation also describes subsequent unreleased qualification work; see [changelog](CHANGELOG.md). To obtain the exact public baseline where GitHub is reachable:
+
+```sh
+git clone https://github.com/zcozocaru-hash/testrivex.git
+cd testrivex
+git checkout --detach ce4fc6eda815e52032fb4524952ed5af3b731496
+sha256sum -c SHA256SUMS
+```
+
+For an already reviewed development checkout, stay on its exact reviewed revision instead. The public acquisition commands require network access; a maintainer-provided, separately verified source archive is another option. See [installation and offline builds](docs/INSTALL.md).
+
+From the source root, confirm `python --version` is 3.13.5. Run the following separately (the second is an intentional nonzero result):
 
 ```sh
 python guardian_check.py examples/passing.xml examples/contract.json
@@ -26,13 +35,19 @@ python guardian_matrix.py examples/matrix/contract.json examples/matrix/manifest
 python guardian_benchmark.py
 ```
 
-Expected exits in order: **0, 1, 0, 0**. The second command intentionally reports FAIL because a required test identity is missing. The benchmark checks 60 labeled cases. Run the commands separately; a shell that stops on nonzero exits will stop at the second command.
+Expected exits: **0, 1, 0, 0**. The first two examples are synthetic reports, not actual runner executions. The second lacks a required test and has an inconsistent counter. The corpus contains 60 transparent labeled cases, not a speed benchmark. No installation is required. For installed console commands, see [installation](docs/INSTALL.md).
 
-[Try the 378-test demonstration](examples/demo_378/README.md) (optional pytest). It includes an intentionally fabricated report that passes, illustrating the trust boundary.
+| Tool | Purpose |
+| --- | --- |
+| `testrivex` | Unified CLI: inspect environment, draft, verify and report |
+| `guardian-check` | Exact single-report identities and counters |
+| `guardian-matrix` | Required job/environment/shard and attempt slots |
+| `guardian-regression` | Unapproved test removal or rename |
+| `guardian-ci` | Combine contract regression and execution conformance |
+| `guardian-assertions` | Advisory Python AST-based risk signals |
+| `guardian-benchmark` | Transparent labeled conformance corpus |
 
-[Read the controlled external-project qualification](docs/EXTERNAL_QUALIFICATION.md) (controlled experiments; selected NetworkX, jsonschema and NumPy test modules, not independent adoption evidence).
-
-No installation is required for the source examples. To install console commands, build a local wheel as described in [installation](docs/INSTALL.md). The distribution is `testrivex`; the six CLI names and Python module names are retained for compatibility. Install in a dedicated virtual environment to avoid conflicts with similarly named packages. No PyPI publication is claimed.
+[Architecture and trust boundaries](docs/ARCHITECTURE.md) · [Report formats and compatibility](docs/COMPATIBILITY.md) · [Optional synthetic 378-test demonstration](examples/demo_378/README.md)
 
 ## Unified CLI
 
@@ -50,7 +65,7 @@ After installing a wheel built from this source, use `testrivex` in place of `py
 
 ## Report compatibility
 
-See [the tested compatibility matrix](docs/COMPATIBILITY.md) for real pytest xunit1/xunit2 probes and the opt-in flat Node.js 22.16.0 reporter adapter. The ordinary JUnit parser still rejects that dialect. Other frameworks and platforms remain unqualified. The supported Python range and six accepted verification engines are unchanged.
+See [the tested compatibility matrix](docs/COMPATIBILITY.md) for real pytest xunit1/xunit2 probes and the opt-in flat Node.js 22.16.0 reporter adapter. The ordinary JUnit parser still rejects that dialect. Other frameworks and platforms remain unqualified. The declared Python range and existing verification behavior are unchanged.
 
 For Node reports in the qualified subset, use `python testrivex_cli.py node-check --report report.xml --contract reviewed.json` (or `testrivex node-check` after installing the wheel). See the compatibility guide for the exact restrictions and separate runner exit gate.
 
@@ -80,7 +95,7 @@ Testrivex rejects the missing identity and incorrect declared count. A passing r
 
 ## CI integration
 
-Version 0.4.0 includes a source-only composite action and GitLab example that require both a successful supplied runner outcome and conforming reviewed evidence. See the [CI integration guide](examples/ci/README.md#composite-action). The R4 executable payload passed hosted GitHub Actions qualification on Linux x86-64 with CPython 3.13.5, including positive and negative synthetic composite-action controls. The final release documentation was updated separately; the executable payload and tests are unchanged. GitLab execution remains unverified.
+Version 0.4.0 includes a source-only composite action and GitLab example that require both a successful supplied runner outcome and conforming reviewed evidence. See the [CI integration guide](examples/ci/README.md#composite-action). Historical R4 qualification records report hosted Linux CPython 3.13.5 success, including synthetic positive and negative composite-action controls. The current unreleased qualification workflow has been exercised locally and linted, but has not run on GitHub. Its historical action pins are under security review: do not enable or publish that workflow until the bootstrap is approved. GitLab execution remains unverified.
 
 Use `guardian-ci BASELINE.json CANDIDATE.json REPORT.xml --as-of YYYY-MM-DD` to require both execution conformance and reviewed contract changes. For matrix verification add `--mode matrix` and pass the evidence manifest instead of the XML. Protect the verifier, baseline, approvals and evaluation date independently from candidate authors; keep the actual runner exit status as a separate required gate. See [CI examples](examples/ci/README.md).
 
@@ -96,6 +111,7 @@ All nonzero results fail the evidence gate. The advisory assertion tool uses `NO
 
 ## Documentation
 
+- [Architecture and trust boundaries](docs/ARCHITECTURE.md)
 - [Supported inputs, limits and matrix contract](docs/FORMATS.md)
 - [Regression approvals, CI and assertion signals](docs/USER_GUIDE.md)
 - [Security and trust boundaries](SECURITY.md)
@@ -115,7 +131,9 @@ python tests/qualify_consolidated.py
 python guardian_benchmark.py
 ```
 
-The optional real-pytest probes use pytest if already installed and otherwise explicitly report a synthetic substitute or skip. The corpus is transparent conformance evidence, not a speed comparison or a hidden evaluation. The released v0.3.1 snapshot passed [hosted Linux CI qualification](https://github.com/zcozocaru-hash/testrivex/actions/runs/49759687594) with 186 unit tests, 49 source checksum checks and 60 benchmark cases. That run qualifies the release snapshot, not every later change. Optional real-pytest probes were skipped on that runner; those probes passed locally. The 0.4.0 R4 payload also passed a private hosted Linux qualification: 213 unit tests, three integration qualifications and 60 benchmark cases; both intentionally negative action controls rejected with exit 1. Optional real-pytest probes were skipped or substituted on that runner and tested separately locally. The final documentation-only delta does not change code or tests. Mobile PASS and FAIL report examples were visually checked on one Android browser; full accessibility and cross-platform execution remain unverified.
+The optional real-pytest probes use pytest if already installed and otherwise explicitly report a synthetic substitute or skip. On December 29, 2026, local qualification of the v0.4.0 executable payload and the subsequent local CI candidate matched 213/213 unit tests, all three integration scripts and 60/60 conformance labels. Optional real pytest and Node probes were also executed on the exact environment listed in [compatibility](docs/COMPATIBILITY.md). The later documentation-only revisions have not yet received final full-suite and distribution requalification.
+
+The released v0.3.1 snapshot passed [hosted Linux CI qualification](https://github.com/zcozocaru-hash/testrivex/actions/runs/49759687594) with 186 unit tests and 60 benchmark cases; optional pytest probes were skipped there. The historical 0.4.0 R4 qualification is separately described above. Neither historical hosted result establishes hosted success for the current candidate. The new workflow is on security hold, with no current passing CI badge. Full browser accessibility and broader platform support remain unverified.
 
 ## What a PASS does not mean
 

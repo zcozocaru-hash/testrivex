@@ -14,6 +14,19 @@ Version 0.4.0 incorporates the TRX-3 compatibility work. The package metadata st
 
 The pytest probes exercise complete execution, deselection, skips, assertion failure, setup error, xfail and strict xpass with fixed independently specified identities. An expected failure is still nonpassing under the current strict contract. Runner and verifier exit codes are separate gates. An XML report from the Node reporter places `testcase` directly under `testsuites`, outside the supported structural contract. R2 adds an explicit bounded adapter; the original parser remains unchanged. See below.
 
+## Evidence scope by revision
+
+| Qualification | Historical evidence | Fresh local evidence (2026-12-29) |
+| --- | --- | --- |
+| Linux x86-64 / CPython 3.13.5 | v0.3.1 hosted; R4 reported hosted success | 213 unit tests, three integration scripts, 60 corpus cases on v0.4.0 payload and local CI candidate |
+| pytest 9.0.2 xunit1 / xunit2 | Local probes; optional hosted probes skipped or substituted | 7/7 and 7/7 real scenarios |
+| Ordinary parser with Node 22.16.0 reporter | R1 three rejections | 3/3 rejection controls |
+| Explicit flat Node adapter | R2 eight scenarios | 8/8 real scenarios |
+| Isolated package installation | Original R6 artifacts | Three wheel installations, seven entry points each, source/installed corpus parity |
+| Current candidate hosted workflow | Earlier runs do not qualify it | Not run; security hold on bootstrap |
+
+These are controlled local results on the stated executable payload, not final requalification of later documentation revisions. Optional historical substitutes and skips do not count as real emitter execution. The representative NetworkX experiment is described [separately](EXTERNAL_QUALIFICATION.md). HTML content checks are not full browser accessibility qualification.
+
 ## Reproduce
 
 From this development source root, with trusted pytest 9.0.2 and Node 22.16.0 already installed, run each command separately. The output directories must not exist and their parent directory must exist. The harness is optional, for synthetic qualification; no additional runtime dependencies are introduced. It runs local fixture code, not arbitrary user projects. It requires a normal Python process with assertions enabled for the existing project test suites.
@@ -29,7 +42,7 @@ Expected results: 7/7, 7/7, 3/3 matches, then 3 output-safety tests (symlink tes
 
 For your own report, maintain an independently reviewed test inventory and use `guardian-check` (or the development `testrivex check` command). Consult [format requirements](FORMATS.md). Never treat a rejected report as a successful verification. Report novel dialects with minimal synthetic examples, without sharing confidential data.
 
-The inactive [qualification template](../examples/ci/compatibility-matrix.yml) now targets Linux (ubuntu-24.04) with Python 3.13.5 only. It runs the entire suite, including the Bash CI gate that requires Python 3.13.x. This particular inactive template has not been dispatched. A separate R4 workflow successfully executed the same production code and test suite on hosted Linux x86-64 with Python 3.13.5; the final documentation-only delta preserves those files. The earlier proposed Python 3.12/3.14 and Windows/macOS combinations remain separate future qualification work, not supported release lanes. No tests are skipped to claim those environments work. Installation metadata permits Python 3.13.x, but actual local qualification is limited to Linux x86-64 and Python 3.13.5. Review actions, dependencies and runner policy before enabling. No compatibility claim follows merely from a configured workflow.
+The inactive [qualification template](../examples/ci/compatibility-matrix.yml) now targets Linux (ubuntu-24.04) with Python 3.13.5 only. It runs the entire suite, including the Bash CI gate that requires Python 3.13.x. This particular inactive template has not been dispatched. Historical R4 records describe hosted Linux x86-64 CPython 3.13.5 qualification of the same executable payload. The subsequent local qualification workflow remains undispatched; its action pins require security review before use. The earlier proposed Python 3.12/3.14 and Windows/macOS combinations remain separate future qualification work, not supported release lanes. No tests are skipped to claim those environments work. Installation metadata permits Python 3.13.x, but actual local qualification is limited to Linux x86-64 and Python 3.13.5. Review actions, dependencies and runner policy before enabling. No compatibility claim follows merely from a configured workflow.
 
 ## TRX-3 R2: explicit Node flat reporter adapter
 

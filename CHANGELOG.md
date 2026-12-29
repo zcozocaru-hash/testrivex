@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Prepare a bounded local qualification workflow using existing verification commands and positive/negative composite-action outcome checks. Hosted execution has not occurred; bootstrap security review remains open.
+- Repeat the representative NetworkX experiment with one deliberately deselected test, the same frozen contract and matching terminal/HTML reports. Preserve the fabricated-evidence limitation.
+- Clarify source-first installation, architecture, compatibility and evidence scope; retain earlier release notes and version 0.4.0 metadata.
+- No verification-engine or runtime dependency changes. Final exact-candidate distribution and regression qualification remain outstanding.
+
 ## 0.4.0 — alpha
 
 - Add the unified CLI, narrow Node reporter adapter, readable local HTML reports, and source-only CI action; retain the six legacy commands.
