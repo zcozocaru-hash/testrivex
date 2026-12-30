@@ -23,7 +23,7 @@ The pytest probes exercise complete execution, deselection, skips, assertion fai
 | Ordinary parser with Node 22.16.0 reporter | R1 three rejections | 3/3 rejection controls |
 | Explicit flat Node adapter | R2 eight scenarios | 8/8 real scenarios |
 | Isolated package installation | Original R6 artifacts | Three wheel installations, seven entry points each, source/installed corpus parity |
-| Current candidate hosted workflow | Earlier runs do not qualify it | Not run; security hold on bootstrap |
+| Current candidate hosted workflow / CPython 3.13.18 | Earlier runs do not qualify it | Target selected; not executed or qualified |
 
 These are controlled local results on the stated executable payload, not final requalification of later documentation revisions. Optional historical substitutes and skips do not count as real emitter execution. The representative NetworkX experiment is described [separately](EXTERNAL_QUALIFICATION.md). HTML content checks are not full browser accessibility qualification.
 
@@ -42,7 +42,7 @@ Expected results: 7/7, 7/7, 3/3 matches, then 3 output-safety tests (symlink tes
 
 For your own report, maintain an independently reviewed test inventory and use `guardian-check` (or the development `testrivex check` command). Consult [format requirements](FORMATS.md). Never treat a rejected report as a successful verification. Report novel dialects with minimal synthetic examples, without sharing confidential data.
 
-The inactive [qualification template](../examples/ci/compatibility-matrix.yml) now targets Linux (ubuntu-24.04) with Python 3.13.5 only. It runs the entire suite, including the Bash CI gate that requires Python 3.13.x. This particular inactive template has not been dispatched. Historical R4 records describe hosted Linux x86-64 CPython 3.13.5 qualification of the same executable payload. The subsequent local qualification workflow remains undispatched; its action pins require security review before use. The earlier proposed Python 3.12/3.14 and Windows/macOS combinations remain separate future qualification work, not supported release lanes. No tests are skipped to claim those environments work. Installation metadata permits Python 3.13.x, but actual local qualification is limited to Linux x86-64 and Python 3.13.5. Review actions, dependencies and runner policy before enabling. No compatibility claim follows merely from a configured workflow.
+The inactive [qualification template](../examples/ci/compatibility-matrix.yml) now targets Linux (ubuntu-24.04) with Python 3.13.5 only. It runs the entire suite, including the Bash CI gate that requires Python 3.13.x. This particular inactive template has not been dispatched. Historical R4 records describe hosted Linux x86-64 CPython 3.13.5 qualification of the same executable payload. The subsequent candidate workflow remains undispatched. It removes the external action pins and selects exact preinstalled CPython 3.13.18; actual availability and compatibility require hosted qualification. The earlier proposed Python 3.12/3.14 and Windows/macOS combinations remain separate future qualification work, not supported release lanes. No tests are skipped to claim those environments work. Installation metadata permits Python 3.13.x, but actual local qualification is limited to Linux x86-64 and Python 3.13.5. Review actions, dependencies and runner policy before enabling. No compatibility claim follows merely from a configured workflow.
 
 ## TRX-3 R2: explicit Node flat reporter adapter
 

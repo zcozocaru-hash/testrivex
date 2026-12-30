@@ -1,4 +1,5 @@
-# Local review candidate: do not publish or dispatch until action pins and policy are qualified.
+# Runtime migration candidate: hosted execution remains unqualified.
+# Do not activate without maintainer review and separate authorization.
 name: Testrivex qualification
 on:
   workflow_dispatch:
@@ -19,14 +20,74 @@ jobs:
       PYTHONNOUSERSITE: '1'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
-      - name: Checkout
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-      - name: Select Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: '3.13.5'
+      - name: Select already installed exact Python (no downloads)
+        run: |
+          set -euo pipefail
+          fail() { printf 'runtime: %s\n' "$1" >&2; exit 1; }
+          [[ "${RUNNER_TOOL_CACHE:-}" == /* && -d "$RUNNER_TOOL_CACHE" ]] || fail 'missing runner tool cache'
+          [[ "${GITHUB_PATH:-}" == /* && -f "$GITHUB_PATH" && ! -L "$GITHUB_PATH" ]] || fail 'invalid runner path file'
+          version='3.13.18'
+          prefix="$RUNNER_TOOL_CACHE/Python/$version/x64"
+          bin="$prefix/bin"
+          [[ -d "$bin" && "$(realpath -e -- "$prefix")" == "$prefix" ]] || fail 'exact tool cache missing or noncanonical'
+          [[ "$(realpath -e -- "$bin/python")" == "$prefix/"* && -x "$bin/python" ]] || fail 'interpreter outside exact tool cache'
+          set -- "$bin/python" "$version"
+          [[ "$1" == /* && -f "$1" && -x "$1" ]] || fail 'missing executable'
+          [[ "$2" =~ ^3\.13\.[0-9]+$ ]] || fail 'invalid version requirement'
+          [[ -z "${PYTHONOPTIMIZE:-}${PYTHONPATH:-}${PYTHONHOME:-}${PYTHONSTARTUP:-}${LD_PRELOAD:-}${LD_LIBRARY_PATH:-}" ]] || fail 'unsafe Python environment'
+          "$1" -I -S - "$2" <<'PY'
+          import platform, sys
+          expected = tuple(map(int,sys.argv[1].split('.')))
+          if sys.implementation.name != 'cpython' or sys.version_info[:3] != expected or sys.version_info.releaselevel != 'final':
+              raise SystemExit('runtime: wrong version')
+          if platform.system() != 'Linux' or platform.machine() != 'x86_64':
+              raise SystemExit('runtime: wrong platform')
+          if sys.flags.optimize != 0 or not __debug__:
+              raise SystemExit('runtime: optimized Python refused')
+          print('runtime: exact',platform.system(),platform.machine(),platform.python_version())
+          PY
+          # Export only the reviewed fixed cache directory for the runner's later steps.
+          printf '%s\n' "$bin" >> "$GITHUB_PATH"
+      - name: Checkout exact public Git ref (no token)
+        run: |
+          # Fixed public repository; no credentials or runtime downloads.
+          set -euo pipefail
+          [[ "$(/usr/bin/git --version)" == "git version 2.56.1" ]] || { echo "checkout: reviewed Git version unavailable" >&2; exit 1; }
+          fail() { printf 'checkout: %s\n' "$1" >&2; exit 1; }
+          [[ "${GITHUB_REPOSITORY:-}" == 'zcozocaru-hash/testrivex' ]] || fail 'wrong repository'
+          [[ "${GITHUB_SHA:-}" =~ ^[0-9a-f]{40}$ ]] || fail 'invalid SHA'
+          case "${GITHUB_EVENT_NAME:-}" in
+            push) [[ "${GITHUB_REF:-}" == refs/heads/main ]] || fail 'unsupported event/ref' ;;
+            workflow_dispatch) [[ "${GITHUB_REF:-}" == refs/heads/* ]] || fail 'unsupported event/ref' ;;
+            pull_request) [[ "${GITHUB_REF:-}" =~ ^refs/pull/[1-9][0-9]*/merge$ ]] || fail 'unsupported event/ref' ;;
+            *) fail 'unsupported event/ref' ;;
+          esac
+          remote='https://github.com/zcozocaru-hash/testrivex.git'
+          protocol=https
+          [[ "${GITHUB_WORKSPACE:-}" == /* && -d "$GITHUB_WORKSPACE" && ! -L "$GITHUB_WORKSPACE" ]] || fail 'invalid workspace'
+          [[ "${RUNNER_TEMP:-}" == /* && -d "$RUNNER_TEMP" && ! -L "$RUNNER_TEMP" ]] || fail 'invalid runner temp'
+          cd -P -- "$GITHUB_WORKSPACE"
+          [[ "$PWD" == "$GITHUB_WORKSPACE" ]] || fail 'noncanonical workspace'
+          [[ -z "$(find . -mindepth 1 -maxdepth 1 -print -quit)" ]] || fail 'workspace not empty'
+          private=$(mktemp -d "$RUNNER_TEMP/testrivex-git.XXXXXXXX")
+          trap 'rm -rf -- "$private"' EXIT
+          mkdir "$private/home" "$private/template"
+          # No inherited Git config, credential helper, token, hooks, or transport override.
+          g() { env -i PATH=/usr/bin:/bin HOME="$private/home" LC_ALL=C GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 GIT_ALLOW_PROTOCOL="$protocol" /usr/bin/git -c credential.helper= -c core.hooksPath=/dev/null -c core.autocrlf=false -c fetch.fsckObjects=true -c transfer.fsckObjects=true "$@"; }
+          g check-ref-format "$GITHUB_REF" || fail 'invalid ref'
+          g init --quiet --template="$private/template" . || fail 'init failed'
+          g fetch --no-tags --depth=1 --no-recurse-submodules -- "$remote" "$GITHUB_REF" || fail 'fetch failed'
+          [[ "$(g rev-parse --verify 'FETCH_HEAD^{commit}')" == "$GITHUB_SHA" ]] || fail 'SHA mismatch'
+          g ls-tree -r --full-tree -z "$GITHUB_SHA" > "$private/tree"
+          [[ -s "$private/tree" ]] || fail 'empty tree'
+          while IFS= read -r -d '' entry; do
+            [[ "${entry%%$'\t'*}" =~ ^100644\ blob\ [0-9a-f]{40}$ ]] || fail 'unsupported tree entry'
+          done < "$private/tree"
+          g checkout --quiet --detach "$GITHUB_SHA" || fail 'checkout failed'
+          [[ "$(g rev-parse HEAD)" == "$GITHUB_SHA" ]] || fail 'SHA mismatch after checkout'
+          [[ -z "$(g status --porcelain=v1)" ]] || fail 'checkout not clean'
+          [[ -z "$(g remote)" ]] || fail 'unexpected remote'
+          printf 'checkout: exact commit %s\n' "$GITHUB_SHA"
       - name: Verify exact checkout and runtime
         run: |
           set -euo pipefail
@@ -37,7 +98,7 @@ jobs:
           from pathlib import Path
           print(platform.platform(), platform.machine(), sys.version)
           assert platform.system() == 'Linux' and platform.machine() == 'x86_64'
-          assert sys.implementation.name == 'cpython' and sys.version_info[:3] == (3, 13, 5)
+          assert sys.implementation.name == 'cpython' and sys.version_info[:3] == (3, 13, 18)
           if sys.flags.optimize != 0 or not __debug__:
               raise SystemExit('Qualification requires normal Python mode')
           files = set(subprocess.check_output(['git', 'ls-files', '-z']).decode().rstrip('\0').split('\0'))
