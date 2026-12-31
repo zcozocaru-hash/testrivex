@@ -3,6 +3,9 @@
 name: Testrivex qualification
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - testrivex-p1-hosted-review
 permissions:
   contents: read
 concurrency:
@@ -57,7 +60,7 @@ jobs:
           [[ "${GITHUB_REPOSITORY:-}" == 'zcozocaru-hash/testrivex' ]] || fail 'wrong repository'
           [[ "${GITHUB_SHA:-}" =~ ^[0-9a-f]{40}$ ]] || fail 'invalid SHA'
           case "${GITHUB_EVENT_NAME:-}" in
-            push) [[ "${GITHUB_REF:-}" == refs/heads/main ]] || fail 'unsupported event/ref' ;;
+            push) [[ "${GITHUB_REF:-}" == refs/heads/testrivex-p1-hosted-review ]] || fail 'unsupported event/ref' ;;
             workflow_dispatch) [[ "${GITHUB_REF:-}" == refs/heads/* ]] || fail 'unsupported event/ref' ;;
             pull_request) [[ "${GITHUB_REF:-}" =~ ^refs/pull/[1-9][0-9]*/merge$ ]] || fail 'unsupported event/ref' ;;
             *) fail 'unsupported event/ref' ;;
