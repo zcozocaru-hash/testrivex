@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Testrivex verification report</title><style>body{margin:0;background:#f4f6f8;color:#17212e;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px}header,section{background:white;border:1px solid #d8dee7;border-radius:10px;padding:20px;margin:0 0 16px}h1,h2,p{margin:0 0 12px}h1{font-size:1.7rem}h2{font-size:1.2rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:0.9rem/1.6 ui-monospace,monospace} .verdict{font-weight:700;font-size:1.3rem}.pass{color:#17643a}.fail{color:#a12323}.rejected{color:#81500b}footer{padding:8px;color:#374151}</style></head><body><main><header><h1>Testrivex verification report</h1><p>Mode: single</p><p class="verdict fail">Verdict: FAIL</p></header><section><h2>Evidence</h2><pre>Evidence: FAIL
+Required identities: 2
+Observed unique identities: 1
+Observed counters: {&quot;errors&quot;: 0, &quot;failures&quot;: 0, &quot;skipped&quot;: 0, &quot;tests&quot;: 1}
+Findings: 2 (showing 2)
+  - {&quot;counter&quot;: &quot;tests&quot;, &quot;declared&quot;: 2, &quot;kind&quot;: &quot;counter_mismatch&quot;, &quot;observed&quot;: 1, &quot;scope&quot;: &quot;/testsuite[1]&quot;}
+    Action: Regenerate the report; reconcile declared counters with explicit entries.
+  - {&quot;kind&quot;: &quot;missing&quot;, &quot;test&quot;: [&quot;suite&quot;, &quot;b&quot;]}
+    Action: Restore the required test and regenerate evidence against the reviewed contract.</pre></section><footer>PASS means supplied evidence conforms. This report does not authenticate execution, prove freshness, coverage or correctness; runner outcome must be checked separately.</footer></main></body></html>

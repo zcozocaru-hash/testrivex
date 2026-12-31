@@ -1,6 +1,6 @@
 # Local verification reports
 
-The new `report` subcommand invokes the existing verifiers directly and presents their fresh results. It does not import or trust a claimed JSON verdict. It requires the same independently reviewed test contract and local evidence as the normal commands; keep both and the verifier under appropriate independent control.
+The `report` subcommand invokes the existing verifiers directly and presents their fresh results. It does not import or trust a claimed JSON verdict. It requires the same independently reviewed test contract and local evidence as the normal commands; keep both and the verifier under appropriate independent control.
 
 ## Quick start
 
@@ -11,7 +11,7 @@ python testrivex_cli.py report --evidence examples/passing.xml --contract exampl
 python testrivex_cli.py report --evidence examples/missing.xml --contract examples/contract.json --html missing-report.html
 ```
 
-The first command exits 0. The second intentionally exits 1 and creates a local HTML report, provided the target path does not exist. Open the new file yourself in a browser. The report includes the exact verdict, required and observed identities, counter mismatches, listed findings and proposed corrective actions. These examples use synthetic XML, not execution evidence.
+The first command exits 0. The second intentionally exits 1 and creates a local HTML report, provided the target path does not exist. Open the new file yourself in a browser. The report includes the exact verdict, required and observed identities, counter mismatches, listed findings and proposed corrective actions. These examples use synthetic XML, not execution evidence. The [generated example HTML report](examples/missing-report.html) can be downloaded and opened locally.
 
 ## Modes
 

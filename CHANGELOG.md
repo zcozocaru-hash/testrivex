@@ -3,10 +3,10 @@
 ## 0.4.1 — Alpha (release candidate)
 
 - Add bounded continuous qualification on Linux with direct Git and exact preinstalled CPython 3.13.18; no external JavaScript checkout or setup actions.
-- On December 31, 2026, the [hosted review run](https://github.com/zcozocaru-hash/testrivex/actions/runs/52957770188) passed at `2aeed1edfebd188b23e4be6eaab77e0925dcd0a8` on Linux x86-64 with CPython 3.13.18 and Git 2.56.1: 213 unit tests, three integration qualification scripts, 60 labeled corpus cases and the synthetic CI outcome controls. Optional real pytest probes were skipped or substituted because pytest was unavailable. This is evidence for that exact review commit, not the 0.4.1 candidate or a universal compatibility claim.
+- See the [revision-specific qualification record](docs/QUALIFICATION.md) for the successful 0.4.1 hosted review, earlier run and coverage limitations.
 - Preserve the verification engines, supported evidence semantics, seven CLI entry points and zero mandatory runtime dependencies.
 - Improve architecture, installation, compatibility, decision records and the representative NetworkX demonstration with a deliberately deselected test.
-- Retain all historical release notes; final release approval and exact-candidate hosted qualification are required.
+- Improve onboarding, include a generated example report, and centralize revision-specific qualification evidence. The hosted review candidate passed; this documentation revision and final main integration require their own CI evidence and release approval.
 
 ## 0.4.0 — alpha
 

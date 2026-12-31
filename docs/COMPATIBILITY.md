@@ -16,16 +16,16 @@ The pytest probes exercise complete execution, deselection, skips, assertion fai
 
 ## Evidence scope by revision
 
-| Qualification | Historical evidence | Fresh local evidence (2026-12-29) |
+| Qualification | Historical evidence | Observed results (revision-specific) |
 | --- | --- | --- |
 | Linux x86-64 / CPython 3.13.5 | v0.3.1 hosted; R4 reported hosted success | 213 unit tests, three integration scripts, 60 corpus cases on v0.4.0 payload and local CI candidate |
 | pytest 9.0.2 xunit1 / xunit2 | Local probes; optional hosted probes skipped or substituted | 7/7 and 7/7 real scenarios |
 | Ordinary parser with Node 22.16.0 reporter | R1 three rejections | 3/3 rejection controls |
 | Explicit flat Node adapter | R2 eight scenarios | 8/8 real scenarios |
 | Isolated package installation | Original R6 artifacts | Three wheel installations, seven entry points each, source/installed corpus parity |
-| Hosted review workflow / CPython 3.13.18 | [Run 52957770188](https://github.com/zcozocaru-hash/testrivex/actions/runs/52957770188) at `2aeed1edfebd188b23e4be6eaab77e0925dcd0a8` | 213 unit tests, three qualification scripts, 60 corpus cases and synthetic CI gate controls; optional pytest skipped/substituted |
+| Hosted review workflow / CPython 3.13.18 | [Run 52960545306](https://github.com/zcozocaru-hash/testrivex/actions/runs/52960545306) at `fbccb0a526abfd8cd3cf61f5d23c4904b0224e4d` | 213 unit tests, three qualification scripts, 60 corpus cases and synthetic CI gate controls; optional pytest skipped/substituted |
 
-These are revision-specific controlled results, not final qualification of 0.4.1. Optional historical substitutes and skips do not count as real emitter execution. The representative NetworkX experiment is described [separately](EXTERNAL_QUALIFICATION.md). HTML content checks are not full browser accessibility qualification.
+These are revision-specific controlled results, including the successful 0.4.1 review candidate; they do not establish final-main or universal compatibility. Optional historical substitutes and skips do not count as real emitter execution. The representative NetworkX experiment is described [separately](EXTERNAL_QUALIFICATION.md). HTML content checks are not full browser accessibility qualification.
 
 ## Reproduce
 
@@ -42,7 +42,7 @@ Expected results: 7/7, 7/7, 3/3 matches, then 3 output-safety tests (symlink tes
 
 For your own report, maintain an independently reviewed test inventory and use `guardian-check` (or the development `testrivex check` command). Consult [format requirements](FORMATS.md). Never treat a rejected report as a successful verification. Report novel dialects with minimal synthetic examples, without sharing confidential data.
 
-The inactive [qualification template](../examples/ci/compatibility-matrix.yml) is historical and has not been dispatched. The active qualification workflow targets Ubuntu 24.04 with exact preinstalled CPython 3.13.18. On December 31, 2026, the [hosted review run](https://github.com/zcozocaru-hash/testrivex/actions/runs/52957770188) passed at `2aeed1edfebd188b23e4be6eaab77e0925dcd0a8` on Linux x86-64 with CPython 3.13.18 and Git 2.56.1: 213 unit tests, three integration qualification scripts, 60 labeled corpus cases and the synthetic CI outcome controls. Optional real pytest probes were skipped or substituted because pytest was unavailable. This is evidence for that exact review commit, not the 0.4.1 candidate or a universal compatibility claim. Python 3.12/3.14 and Windows/macOS remain outside the qualified scope. Review runtime, Git and runner policy before enabling; a configured workflow alone is not evidence of compatibility.
+The inactive [qualification template](../examples/ci/compatibility-matrix.yml) is historical and has not been dispatched. The active qualification workflow targets Ubuntu 24.04 with exact preinstalled CPython 3.13.18. See the [revision-specific qualification record](QUALIFICATION.md) for the successful 0.4.1 hosted review, earlier run and coverage limitations. Python 3.12/3.14 and Windows/macOS remain outside the qualified scope. Review runtime, Git and runner policy before enabling; a configured workflow alone is not evidence of compatibility.
 
 ## TRX-3 R2: explicit Node flat reporter adapter
 

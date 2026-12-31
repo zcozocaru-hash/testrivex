@@ -14,8 +14,8 @@ Testrivex verifies supplied test evidence against independently maintained contr
 
 Prioritize compatibility, deterministic verdicts, explicit limits, and no mandatory runtime dependencies. New capabilities require tests and review. Report unsupported formats and untested environments honestly. The six legacy CLI names are retained in 0.4.0. Additional qualification and adoption work remains planned.
 
-## Current priorities (unreleased work)
+## Current priorities
 
 The existing 0.4.0 alpha already includes the unified CLI, explicit draft contracts, source-only CI gate, offline reporting, bounded Node adapter and external-project experiments. The subsequent local candidate adds a bounded qualification workflow and repeats the existing representative NetworkX experiment; it has no new verification engine.
 
-Open work: qualify the exact 0.4.1 release candidate and its final artifacts; gather independent usability feedback; expand reporter and platform qualification only with concrete tests. The preceding hosted review passed on CPython 3.13.18 (see [compatibility](COMPATIBILITY.md)). Authentic execution provenance is not provided by the current tool. Any future provenance capability requires a separate design and explicit trust model, not an assumption that a green contract check authenticates a report. Community adoption and independent acceptance remain unmeasured. No dates or support commitments are promised.
+The 0.4.1 review candidate passed local and hosted qualification. Remaining work: qualify the final documentation revision and main integration, approve release artifacts, gather independent usability feedback, and expand compatibility only with concrete tests. See [qualification evidence](QUALIFICATION.md). Authentic execution provenance is not provided by the current tool. Any future provenance capability requires a separate design and explicit trust model, not an assumption that a green contract check authenticates a report. Community adoption and independent acceptance remain unmeasured. No dates or support commitments are promised.
