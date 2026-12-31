@@ -15,7 +15,7 @@ class ReleaseCandidateTests(unittest.TestCase):
     def test_candidate_distribution_identity(self):
         project = tomllib.loads((ROOT / 'pyproject.toml').read_text(encoding='utf-8'))['project']
         self.assertEqual(project['name'], 'testrivex')
-        self.assertEqual(project['version'], '0.4.0')
+        self.assertEqual(project['version'], '0.4.1')
         self.assertEqual(project['requires-python'], '>=3.13,<3.14')
         self.assertEqual(project['dependencies'], [])
         self.assertEqual(set(project['scripts']), {'testrivex', 'guardian-check', 'guardian-matrix', 'guardian-regression', 'guardian-ci', 'guardian-assertions', 'guardian-benchmark'})

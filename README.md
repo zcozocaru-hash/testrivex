@@ -13,9 +13,9 @@ Both runner results were correct for their selected tests. The verifier used the
 
 ## Quick start
 
-**Alpha, Linux x86-64, CPython 3.13.5.** No mandatory runtime dependencies, server, AI account or network connection is needed for local verification. Package metadata permits Python 3.13.x; other patch releases and platforms remain unqualified.
+**0.4.1 Alpha candidate.** No mandatory runtime dependencies, server, AI account or network connection is needed for local verification. Prior local qualification used Linux x86-64 with CPython 3.13.5; hosted review used 3.13.18. See the exact evidence scope below. Other patch releases and platforms remain unqualified.
 
-The public [v0.4.0 source](https://github.com/zcozocaru-hash/testrivex/tree/v0.4.0) is the released baseline. This development documentation also describes subsequent unreleased qualification work; see [changelog](CHANGELOG.md). To obtain the exact public baseline where GitHub is reachable:
+The public [v0.4.0 source](https://github.com/zcozocaru-hash/testrivex/tree/v0.4.0) is the released baseline. This source prepares the 0.4.1 Alpha; see the [changelog](CHANGELOG.md). To obtain the exact public baseline where GitHub is reachable:
 
 ```sh
 git clone https://github.com/zcozocaru-hash/testrivex.git
@@ -95,7 +95,7 @@ Testrivex rejects the missing identity and incorrect declared count. A passing r
 
 ## CI integration
 
-Version 0.4.0 includes a source-only composite action and GitLab example that require both a successful supplied runner outcome and conforming reviewed evidence. See the [CI integration guide](examples/ci/README.md#composite-action). Historical R4 qualification records report hosted Linux CPython 3.13.5 success, including synthetic positive and negative composite-action controls. The current unreleased qualification workflow has been exercised locally and linted, but has not run on GitHub. The migrated candidate replaces the held external action pins with direct Git checkout and exact preinstalled CPython 3.13.18 selection. Actual target-runtime and hosted execution remain unqualified; do not enable or publish until separately reviewed and authorized. GitLab execution remains unverified.
+The source-only composite action requires both a successful supplied runner outcome and conforming reviewed evidence. The 0.4.1 qualification workflow uses direct Git checkout and exact preinstalled CPython 3.13.18, without external checkout/setup actions. On December 31, 2026, the [hosted review run](https://github.com/zcozocaru-hash/testrivex/actions/runs/52957770188) passed at `2aeed1edfebd188b23e4be6eaab77e0925dcd0a8` on Linux x86-64 with CPython 3.13.18 and Git 2.56.1: 213 unit tests, three integration qualification scripts, 60 labeled corpus cases and the synthetic CI outcome controls. Optional real pytest probes were skipped or substituted because pytest was unavailable. This is evidence for that exact review commit, not the 0.4.1 candidate or a universal compatibility claim. GitLab execution remains unverified. See the [CI integration guide](examples/ci/README.md#composite-action).
 
 Use `guardian-ci BASELINE.json CANDIDATE.json REPORT.xml --as-of YYYY-MM-DD` to require both execution conformance and reviewed contract changes. For matrix verification add `--mode matrix` and pass the evidence manifest instead of the XML. Protect the verifier, baseline, approvals and evaluation date independently from candidate authors; keep the actual runner exit status as a separate required gate. See [CI examples](examples/ci/README.md).
 
@@ -131,9 +131,9 @@ python tests/qualify_consolidated.py
 python guardian_benchmark.py
 ```
 
-The optional real-pytest probes use pytest if already installed and otherwise explicitly report a synthetic substitute or skip. On December 29, 2026, local qualification of the v0.4.0 executable payload and the subsequent local CI candidate matched 213/213 unit tests, all three integration scripts and 60/60 conformance labels. Optional real pytest and Node probes were also executed on the exact environment listed in [compatibility](docs/COMPATIBILITY.md). The later documentation-only revisions have not yet received final full-suite and distribution requalification.
+The optional real-pytest probes use pytest if already installed and otherwise explicitly report a synthetic substitute or skip. The preceding local qualification passed 213 unit tests, three integration scripts, 60 conformance labels, actual pytest and Node reporter probes, and isolated package installations on the environments in [compatibility](docs/COMPATIBILITY.md).
 
-The released v0.3.1 snapshot passed [hosted Linux CI qualification](https://github.com/zcozocaru-hash/testrivex/actions/runs/49759687594) with 186 unit tests and 60 benchmark cases; optional pytest probes were skipped there. The historical 0.4.0 R4 qualification is separately described above. Neither historical hosted result establishes hosted success for the current candidate. The migrated workflow remains on hosted qualification hold, with no current passing CI badge. Full browser accessibility and broader platform support remain unverified.
+The released v0.3.1 snapshot passed [hosted Linux CI qualification](https://github.com/zcozocaru-hash/testrivex/actions/runs/49759687594). The later hosted review run is linked above. Final 0.4.1 qualification must be tied to the exact released revision, including the updated trigger configuration. Full browser accessibility and broader platform support remain unverified.
 
 ## What a PASS does not mean
 

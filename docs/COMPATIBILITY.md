@@ -1,6 +1,6 @@
 # Report and platform compatibility
 
-Version 0.4.0 incorporates the TRX-3 compatibility work. The package metadata still permits Python 3.13.x only; local qualification was performed on Linux x86-64, CPython 3.13.5. This does not establish compatibility with every Python patch release, operating system, test runner configuration or XML dialect.
+Version 0.4.1 retains the TRX-3 compatibility implementation from 0.4.0. Package metadata permits Python 3.13.x only. Prior local qualification used Linux x86-64, CPython 3.13.5; the hosted review used 3.13.18. Neither establishes compatibility with every Python patch release, operating system, runner or XML dialect.
 
 | Emitter / configuration | Executed qualification | Status |
 | --- | --- | --- |
@@ -23,9 +23,9 @@ The pytest probes exercise complete execution, deselection, skips, assertion fai
 | Ordinary parser with Node 22.16.0 reporter | R1 three rejections | 3/3 rejection controls |
 | Explicit flat Node adapter | R2 eight scenarios | 8/8 real scenarios |
 | Isolated package installation | Original R6 artifacts | Three wheel installations, seven entry points each, source/installed corpus parity |
-| Current candidate hosted workflow / CPython 3.13.18 | Earlier runs do not qualify it | Target selected; not executed or qualified |
+| Hosted review workflow / CPython 3.13.18 | [Run 52957770188](https://github.com/zcozocaru-hash/testrivex/actions/runs/52957770188) at `2aeed1edfebd188b23e4be6eaab77e0925dcd0a8` | 213 unit tests, three qualification scripts, 60 corpus cases and synthetic CI gate controls; optional pytest skipped/substituted |
 
-These are controlled local results on the stated executable payload, not final requalification of later documentation revisions. Optional historical substitutes and skips do not count as real emitter execution. The representative NetworkX experiment is described [separately](EXTERNAL_QUALIFICATION.md). HTML content checks are not full browser accessibility qualification.
+These are revision-specific controlled results, not final qualification of 0.4.1. Optional historical substitutes and skips do not count as real emitter execution. The representative NetworkX experiment is described [separately](EXTERNAL_QUALIFICATION.md). HTML content checks are not full browser accessibility qualification.
 
 ## Reproduce
 
@@ -42,7 +42,7 @@ Expected results: 7/7, 7/7, 3/3 matches, then 3 output-safety tests (symlink tes
 
 For your own report, maintain an independently reviewed test inventory and use `guardian-check` (or the development `testrivex check` command). Consult [format requirements](FORMATS.md). Never treat a rejected report as a successful verification. Report novel dialects with minimal synthetic examples, without sharing confidential data.
 
-The inactive [qualification template](../examples/ci/compatibility-matrix.yml) now targets Linux (ubuntu-24.04) with Python 3.13.5 only. It runs the entire suite, including the Bash CI gate that requires Python 3.13.x. This particular inactive template has not been dispatched. Historical R4 records describe hosted Linux x86-64 CPython 3.13.5 qualification of the same executable payload. The subsequent candidate workflow remains undispatched. It removes the external action pins and selects exact preinstalled CPython 3.13.18; actual availability and compatibility require hosted qualification. The earlier proposed Python 3.12/3.14 and Windows/macOS combinations remain separate future qualification work, not supported release lanes. No tests are skipped to claim those environments work. Installation metadata permits Python 3.13.x, but actual local qualification is limited to Linux x86-64 and Python 3.13.5. Review actions, dependencies and runner policy before enabling. No compatibility claim follows merely from a configured workflow.
+The inactive [qualification template](../examples/ci/compatibility-matrix.yml) is historical and has not been dispatched. The active qualification workflow targets Ubuntu 24.04 with exact preinstalled CPython 3.13.18. On December 31, 2026, the [hosted review run](https://github.com/zcozocaru-hash/testrivex/actions/runs/52957770188) passed at `2aeed1edfebd188b23e4be6eaab77e0925dcd0a8` on Linux x86-64 with CPython 3.13.18 and Git 2.56.1: 213 unit tests, three integration qualification scripts, 60 labeled corpus cases and the synthetic CI outcome controls. Optional real pytest probes were skipped or substituted because pytest was unavailable. This is evidence for that exact review commit, not the 0.4.1 candidate or a universal compatibility claim. Python 3.12/3.14 and Windows/macOS remain outside the qualified scope. Review runtime, Git and runner policy before enabling; a configured workflow alone is not evidence of compatibility.
 
 ## TRX-3 R2: explicit Node flat reporter adapter
 

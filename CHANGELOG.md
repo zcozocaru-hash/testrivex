@@ -1,11 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.4.1 — Alpha (release candidate)
 
-- Prepare a bounded local qualification workflow using existing verification commands and positive/negative composite-action outcome checks. Replace the held external checkout and setup actions with direct Git and exact preinstalled CPython 3.13.18 selection for hosted qualification. Target-runtime and hosted execution remain unqualified.
-- Repeat the representative NetworkX experiment with one deliberately deselected test, the same frozen contract and matching terminal/HTML reports. Preserve the fabricated-evidence limitation.
-- Clarify source-first installation, architecture, compatibility and evidence scope; retain earlier release notes and version 0.4.0 metadata.
-- No verification-engine or runtime dependency changes. Final exact-candidate distribution and regression qualification remain outstanding.
+- Add bounded continuous qualification on Linux with direct Git and exact preinstalled CPython 3.13.18; no external JavaScript checkout or setup actions.
+- On December 31, 2026, the [hosted review run](https://github.com/zcozocaru-hash/testrivex/actions/runs/52957770188) passed at `2aeed1edfebd188b23e4be6eaab77e0925dcd0a8` on Linux x86-64 with CPython 3.13.18 and Git 2.56.1: 213 unit tests, three integration qualification scripts, 60 labeled corpus cases and the synthetic CI outcome controls. Optional real pytest probes were skipped or substituted because pytest was unavailable. This is evidence for that exact review commit, not the 0.4.1 candidate or a universal compatibility claim.
+- Preserve the verification engines, supported evidence semantics, seven CLI entry points and zero mandatory runtime dependencies.
+- Improve architecture, installation, compatibility, decision records and the representative NetworkX demonstration with a deliberately deselected test.
+- Retain all historical release notes; final release approval and exact-candidate hosted qualification are required.
 
 ## 0.4.0 — alpha
 
